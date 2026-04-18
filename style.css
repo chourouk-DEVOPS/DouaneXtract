@@ -1,0 +1,247 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   GLOBAL — App principale
+══════════════════════════════════════════════════════════════════════════ */
+.stApp { background:#f0f2f6 !important; }
+
+section[data-testid="stMain"] .block-container {
+    background:#ffffff !important;
+    border-radius:12px;
+    padding:32px 40px !important;
+    margin-top:12px;
+    box-shadow:0 1px 6px rgba(0,0,0,0.06);
+}
+
+header[data-testid="stHeader"] {
+    background:#ffffff !important;
+    border-bottom:1px solid #e5e7eb !important;
+}
+
+/* ══ SIDEBAR ══ */
+section[data-testid="stSidebar"] {
+    background:#0d1b3e !important;
+    border-right:none !important;
+}
+section[data-testid="stSidebar"] * { color:rgba(200,220,255,0.9) !important; }
+section[data-testid="stSidebar"] hr { border-color:rgba(255,255,255,0.1) !important; }
+section[data-testid="stSidebar"] .stButton button {
+    background:rgba(255,255,255,0.08) !important;
+    border:1px solid rgba(255,255,255,0.12) !important;
+    color:rgba(200,220,255,0.9) !important;
+    border-radius:10px !important;
+    font-weight:500 !important;
+    margin-bottom:2px !important;
+}
+section[data-testid="stSidebar"] .stButton button:hover {
+    background:rgba(26,86,219,0.5) !important;
+}
+
+/* ══ TEXTE GLOBAL ══ */
+section[data-testid="stMain"] p,
+section[data-testid="stMain"] li   { color:#374151 !important; }
+section[data-testid="stMain"] h1,
+section[data-testid="stMain"] h2,
+section[data-testid="stMain"] h3   { color:#0a1628 !important; }
+section[data-testid="stMain"] label { color:#374151 !important; }
+section[data-testid="stMain"] span  { color:#374151 !important; }
+
+/* ══ INPUTS GLOBAL ══ */
+section[data-testid="stMain"] input[type="text"],
+section[data-testid="stMain"] textarea {
+    background:#f9fafb !important;
+    border:1.5px solid #d1d5db !important;
+    color:#111827 !important;
+    border-radius:8px !important;
+}
+section[data-testid="stMain"] input[type="text"]:focus,
+section[data-testid="stMain"] textarea:focus {
+    border-color:#1a56db !important;
+    box-shadow:0 0 0 3px rgba(26,86,219,0.1) !important;
+}
+
+/* ══ BOUTONS GLOBAL ══ */
+section[data-testid="stMain"] .stButton button[kind="primary"],
+section[data-testid="stMain"] .stFormSubmitButton button {
+    background:#1a56db !important;
+    color:white !important;
+    border:none !important;
+    border-radius:8px !important;
+    font-weight:600 !important;
+}
+section[data-testid="stMain"] .stButton button[kind="primary"]:hover,
+section[data-testid="stMain"] .stFormSubmitButton button:hover {
+    background:#1e40af !important;
+}
+section[data-testid="stMain"] .stButton button {
+    background:#f3f4f6 !important;
+    border:1px solid #d1d5db !important;
+    color:#374151 !important;
+    border-radius:8px !important;
+}
+
+/* ══ TABS ══ */
+section[data-testid="stMain"] .stTabs [data-baseweb="tab-list"] {
+    background:#f3f4f6 !important;
+    border-radius:8px;
+    padding:3px;
+}
+section[data-testid="stMain"] .stTabs [data-baseweb="tab"] { color:#6b7280 !important; }
+section[data-testid="stMain"] .stTabs [aria-selected="true"] {
+    color:#1a56db !important;
+    background:#ffffff !important;
+    border-radius:6px !important;
+}
+
+/* ══ DIVERS ══ */
+section[data-testid="stMain"] .stRadio label span { color:#374151 !important; }
+section[data-testid="stMain"] .streamlit-expanderHeader {
+    background:#f9fafb !important;
+    border:1px solid #e5e7eb !important;
+    color:#374151 !important;
+    border-radius:8px !important;
+}
+section[data-testid="stMain"] .streamlit-expanderContent {
+    background:#ffffff !important;
+    border:1px solid #e5e7eb !important;
+}
+section[data-testid="stMain"] [data-testid="stMetricLabel"] { color:#6b7280 !important; }
+section[data-testid="stMain"] [data-testid="stMetricValue"] {
+    color:#1a56db !important;
+    font-weight:700 !important;
+}
+section[data-testid="stMain"] .stSuccess { background:#f0fdf4 !important; border-left-color:#16a34a !important; }
+section[data-testid="stMain"] .stError   { background:#fef2f2 !important; border-left-color:#dc2626 !important; }
+section[data-testid="stMain"] .stInfo    { background:#eff6ff !important; border-left-color:#2563eb !important; }
+section[data-testid="stMain"] .stWarning { background:#fffbeb !important; border-left-color:#d97706 !important; }
+section[data-testid="stMain"] .stProgress > div > div { background:#1a56db !important; }
+section[data-testid="stMain"] .stDataFrame { border:1px solid #e5e7eb !important; border-radius:8px !important; }
+section[data-testid="stMain"] hr { border-color:#e5e7eb !important; }
+
+/* ══ CARDS & BADGES ══ */
+.module-card {
+    background:#ffffff !important;
+    border:1.5px solid #e2e8f0 !important;
+    border-radius:14px;
+    padding:28px;
+    text-align:center;
+    box-shadow:0 2px 8px rgba(0,0,0,0.05);
+}
+.module-icon  { font-size:2.8rem; margin-bottom:10px; }
+.module-title { font-size:1.05rem; font-weight:700; color:#0a1628 !important; margin-bottom:6px; }
+.module-desc  { font-size:0.78rem; color:#6b7280 !important; margin-bottom:14px; }
+.module-count { font-size:2rem; font-weight:800; color:#1a56db !important; }
+.module-label { font-size:0.72rem; color:#9ca3af !important; }
+.result-card  {
+    background:#f9fafb !important;
+    border:1px solid #e5e7eb !important;
+    border-radius:10px;
+    padding:14px;
+    margin-bottom:8px;
+}
+.badge {
+    background:#1a56db;
+    color:white !important;
+    border-radius:4px;
+    padding:2px 8px;
+    font-size:0.82rem;
+    font-weight:600;
+}
+.badge-green {
+    background:#dcfce7;
+    border:1px solid #86efac;
+    color:#15803d !important;
+    border-radius:4px;
+    padding:2px 8px;
+    font-size:0.82rem;
+}
+.badge-purple {
+    background:#ede9fe;
+    border:1px solid #c4b5fd;
+    color:#6d28d9 !important;
+    border-radius:4px;
+    padding:2px 8px;
+    font-size:0.82rem;
+}
+
+
+/* ══════════════════════════════════════════════════════════════════════════
+   PAGE LOGIN
+══════════════════════════════════════════════════════════════════════════ */
+
+/* ══ RESET block-container sur login ══ */
+.login-page section[data-testid="stMain"] .block-container {
+    background: transparent !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+}
+
+/* ══ CACHER header / sidebar / menu sur login ══ */
+.login-page header[data-testid="stHeader"]   { display:none !important; }
+.login-page section[data-testid="stSidebar"] { display:none !important; }
+.login-page #MainMenu,
+.login-page footer                            { display:none !important; }
+
+/* ══ CARTE FORMULAIRE ══ */
+section[data-testid="stMain"] [data-testid="stForm"] {
+    background: rgba(255, 255, 255, 0.15) !important;
+    border-radius: 20px !important;
+    padding: 28px 28px 20px 28px !important;
+    border: 1px solid rgba(255,255,255,0.35) !important;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.22) !important;
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+}
+
+/* ══ TEXTES BLANCS dans la carte login ══ */
+section[data-testid="stMain"] [data-testid="stForm"] span,
+section[data-testid="stMain"] [data-testid="stForm"] div,
+section[data-testid="stMain"] [data-testid="stForm"] p,
+section[data-testid="stMain"] [data-testid="stForm"] label {
+    color: #ffffff !important;
+}
+
+/* ══ LABELS login ══ */
+section[data-testid="stMain"] label {
+    font-weight: 700 !important;
+    font-size: 0.92rem !important;
+}
+
+/* ══ INPUTS login ══ */
+section[data-testid="stMain"] input[type="text"],
+section[data-testid="stMain"] input[type="password"] {
+    background: rgba(255,255,255,0.92) !important;
+    border: 1.5px solid rgba(180,200,230,0.8) !important;
+    color: #1a2f50 !important;
+    border-radius: 10px !important;
+    font-size: 1rem !important;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06) !important;
+}
+section[data-testid="stMain"] input::placeholder { color: #a0aec0 !important; }
+section[data-testid="stMain"] input:focus {
+    border-color: #2563eb !important;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.15) !important;
+}
+
+/* ══ BOUTON SE CONNECTER ══ */
+section[data-testid="stMain"] .stFormSubmitButton button {
+    background: linear-gradient(180deg,#3b7dd8 0%,#1d4ed8 100%) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 10px !important;
+    font-weight: 700 !important;
+    font-size: 1.05rem !important;
+    padding: 13px !important;
+    letter-spacing: 0.5px !important;
+    box-shadow: 0 4px 16px rgba(29,78,216,0.45) !important;
+}
+section[data-testid="stMain"] .stFormSubmitButton button:hover {
+    background: linear-gradient(180deg,#4a8fe8 0%,#2563eb 100%) !important;
+}
+
+/* ══ ALERTES login ══ */
+section[data-testid="stMain"] .stError {
+    background: rgba(254,242,242,0.95) !important;
+    border-radius: 8px !important;
+}

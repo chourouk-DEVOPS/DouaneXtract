@@ -154,6 +154,13 @@ def show_login():
         -webkit-backdrop-filter: blur(14px) !important;
     }}
 
+    /* ══ FORCER BLANC sur tous les textes du formulaire login ══ */
+    section[data-testid="stMain"] [data-testid="stForm"] span,
+    section[data-testid="stMain"] [data-testid="stForm"] p,
+    section[data-testid="stMain"] [data-testid="stForm"] div {{
+        color: #ffffff !important;
+    }}
+
     /* ══ LABELS ══ */
     section[data-testid="stMain"] label {{
         color: #ffffff !important;
@@ -161,7 +168,7 @@ def show_login():
         font-size: 0.92rem !important;
     }}
 
-    /* ══ INPUTS ══ */
+    /* ══ INPUTS — texte saisi en foncé ══ */
     section[data-testid="stMain"] input[type="text"],
     section[data-testid="stMain"] input[type="password"] {{
         background: rgba(255,255,255,0.98) !important;

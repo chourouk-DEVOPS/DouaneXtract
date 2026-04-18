@@ -1,7 +1,7 @@
 """
 DouaneXtract — Base de données Douanes Tunisiennes
 """
-import os, shutil, glob, base64
+import os, base64
 import streamlit as st
 import pandas as pd
 import database as db
@@ -15,110 +15,41 @@ os.makedirs(PDF_DIR, exist_ok=True)
 db.init_db()
 auth.init_auth()
 
+
+# ══════════════════════════════════════════════════════════════════════════════
+#  CHARGEMENT CSS
+# ══════════════════════════════════════════════════════════════════════════════
+def load_css():
+    css_path = os.path.join(os.path.dirname(__file__), "style.css")
+    with open(css_path, "r", encoding="utf-8") as f:
+        st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
+
+load_css()
+
+
 def load_logo():
     path = os.path.join(os.path.dirname(__file__), "logo.png")
     if os.path.exists(path):
-        with open(path,"rb") as f:
+        with open(path, "rb") as f:
             return base64.b64encode(f.read()).decode()
     return ""
 
 LOGO_B64 = load_logo()
-
-# ══════════════════════════════════════════════════════════════════════════════
-#  CSS GLOBAL
-# ══════════════════════════════════════════════════════════════════════════════
-st.markdown("""
-<style>
-.stApp { background:#f0f2f6 !important; }
-section[data-testid="stMain"] .block-container {
-    background:#ffffff !important; border-radius:12px;
-    padding:32px 40px !important; margin-top:12px;
-    box-shadow:0 1px 6px rgba(0,0,0,0.06);
-}
-header[data-testid="stHeader"] { background:#ffffff !important; border-bottom:1px solid #e5e7eb !important; }
-section[data-testid="stSidebar"] { background:#0d1b3e !important; border-right:none !important; }
-section[data-testid="stSidebar"] * { color:rgba(200,220,255,0.9) !important; }
-section[data-testid="stSidebar"] hr { border-color:rgba(255,255,255,0.1) !important; }
-section[data-testid="stSidebar"] .stButton button {
-    background:rgba(255,255,255,0.08) !important; border:1px solid rgba(255,255,255,0.12) !important;
-    color:rgba(200,220,255,0.9) !important; border-radius:10px !important;
-    font-weight:500 !important; margin-bottom:2px !important;
-}
-section[data-testid="stSidebar"] .stButton button:hover { background:rgba(26,86,219,0.5) !important; }
-section[data-testid="stMain"] p, section[data-testid="stMain"] li { color:#374151 !important; }
-section[data-testid="stMain"] h1, section[data-testid="stMain"] h2, section[data-testid="stMain"] h3 { color:#0a1628 !important; }
-section[data-testid="stMain"] label { color:#374151 !important; }
-section[data-testid="stMain"] span  { color:#374151 !important; }
-section[data-testid="stMain"] input[type="text"], section[data-testid="stMain"] textarea {
-    background:#f9fafb !important; border:1.5px solid #d1d5db !important;
-    color:#111827 !important; border-radius:8px !important;
-}
-section[data-testid="stMain"] input[type="text"]:focus, section[data-testid="stMain"] textarea:focus {
-    border-color:#1a56db !important; box-shadow:0 0 0 3px rgba(26,86,219,0.1) !important;
-}
-section[data-testid="stMain"] .stButton button[kind="primary"],
-section[data-testid="stMain"] .stFormSubmitButton button {
-    background:#1a56db !important; color:white !important; border:none !important;
-    border-radius:8px !important; font-weight:600 !important;
-}
-section[data-testid="stMain"] .stButton button[kind="primary"]:hover,
-section[data-testid="stMain"] .stFormSubmitButton button:hover { background:#1e40af !important; }
-section[data-testid="stMain"] .stButton button {
-    background:#f3f4f6 !important; border:1px solid #d1d5db !important;
-    color:#374151 !important; border-radius:8px !important;
-}
-section[data-testid="stMain"] .stTabs [data-baseweb="tab-list"] { background:#f3f4f6 !important; border-radius:8px; padding:3px; }
-section[data-testid="stMain"] .stTabs [data-baseweb="tab"] { color:#6b7280 !important; }
-section[data-testid="stMain"] .stTabs [aria-selected="true"] { color:#1a56db !important; background:#ffffff !important; border-radius:6px !important; }
-section[data-testid="stMain"] .stRadio label span { color:#374151 !important; }
-section[data-testid="stMain"] .streamlit-expanderHeader { background:#f9fafb !important; border:1px solid #e5e7eb !important; color:#374151 !important; border-radius:8px !important; }
-section[data-testid="stMain"] .streamlit-expanderContent { background:#ffffff !important; border:1px solid #e5e7eb !important; }
-section[data-testid="stMain"] [data-testid="stMetricLabel"] { color:#6b7280 !important; }
-section[data-testid="stMain"] [data-testid="stMetricValue"] { color:#1a56db !important; font-weight:700 !important; }
-section[data-testid="stMain"] .stSuccess { background:#f0fdf4 !important; border-left-color:#16a34a !important; }
-section[data-testid="stMain"] .stError   { background:#fef2f2 !important; border-left-color:#dc2626 !important; }
-section[data-testid="stMain"] .stInfo    { background:#eff6ff !important; border-left-color:#2563eb !important; }
-section[data-testid="stMain"] .stWarning { background:#fffbeb !important; border-left-color:#d97706 !important; }
-section[data-testid="stMain"] .stProgress > div > div { background:#1a56db !important; }
-section[data-testid="stMain"] .stDataFrame { border:1px solid #e5e7eb !important; border-radius:8px !important; }
-section[data-testid="stMain"] hr { border-color:#e5e7eb !important; }
-.module-card { background:#ffffff !important; border:1.5px solid #e2e8f0 !important; border-radius:14px; padding:28px; text-align:center; box-shadow:0 2px 8px rgba(0,0,0,0.05); }
-.module-icon  { font-size:2.8rem; margin-bottom:10px; }
-.module-title { font-size:1.05rem; font-weight:700; color:#0a1628 !important; margin-bottom:6px; }
-.module-desc  { font-size:0.78rem; color:#6b7280 !important; margin-bottom:14px; }
-.module-count { font-size:2rem; font-weight:800; color:#1a56db !important; }
-.module-label { font-size:0.72rem; color:#9ca3af !important; }
-.result-card  { background:#f9fafb !important; border:1px solid #e5e7eb !important; border-radius:10px; padding:14px; margin-bottom:8px; }
-.badge        { background:#1a56db; color:white !important; border-radius:4px; padding:2px 8px; font-size:0.82rem; font-weight:600; }
-.badge-green  { background:#dcfce7; border:1px solid #86efac; color:#15803d !important; border-radius:4px; padding:2px 8px; font-size:0.82rem; }
-.badge-purple { background:#ede9fe; border:1px solid #c4b5fd; color:#6d28d9 !important; border-radius:4px; padding:2px 8px; font-size:0.82rem; }
-</style>
-""", unsafe_allow_html=True)
 
 
 # ══════════════════════════════════════════════════════════════════════════════
 #  PAGE LOGIN
 # ══════════════════════════════════════════════════════════════════════════════
 def show_login():
-    import base64 as _b64, os as _os
-
-    _logo_path = _os.path.join(_os.path.dirname(__file__), "logo.png")
-
-    _logo_b64 = ""
-    if _os.path.exists(_logo_path):
-        with open(_logo_path, "rb") as _f:
-            _logo_b64 = _b64.b64encode(_f.read()).decode()
-
+    # CSS dynamique uniquement : fond image avec logo base64
     _logo_css = (
-        f"background-image: url('data:image/png;base64,{_logo_b64}') !important;"
-        if _logo_b64 else
+        f"background-image: url('data:image/png;base64,{LOGO_B64}') !important;"
+        if LOGO_B64 else
         "background: linear-gradient(135deg,#0a1628,#1a3a6e) !important;"
     )
 
-    # ── CSS UNIQUE FUSIONNÉ ──────────────────────────────────────────────────
     st.markdown(f"""
     <style>
-    /* ══ BACKGROUND ══ */
     .stApp {{
         {_logo_css}
         background-size: cover !important;
@@ -127,8 +58,6 @@ def show_login():
         background-attachment: fixed !important;
         min-height: 100vh !important;
     }}
-
-    /* ══ RESET block-container ══ */
     section[data-testid="stMain"] .block-container {{
         background: transparent !important;
         box-shadow: none !important;
@@ -137,96 +66,28 @@ def show_login():
         max-width: 100% !important;
         margin: 0 !important;
     }}
-
-    /* ══ CACHER header / sidebar / menu ══ */
     header[data-testid="stHeader"]   {{ display:none !important; }}
     section[data-testid="stSidebar"] {{ display:none !important; }}
     #MainMenu, footer                 {{ display:none !important; }}
-
-    /* ══ CARTE BLANCHE — cible le conteneur natif du formulaire ══ */
-    section[data-testid="stMain"] [data-testid="stForm"] {{
-        background: rgba(255, 255, 255, 0.15) !important;
-        border-radius: 20px !important;
-        padding: 28px 28px 20px 28px !important;
-        border: 1px solid rgba(255,255,255,0.7) !important;
-        box-shadow: 0 8px 40px rgba(0,0,0,0.22) !important;
-        backdrop-filter: blur(14px) !important;
-        -webkit-backdrop-filter: blur(14px) !important;
-    }}
-
-    /* ══ FORCER BLANC sur tous les textes du formulaire login ══ */
-    section[data-testid="stMain"] [data-testid="stForm"] span,
-    section[data-testid="stMain"] [data-testid="stForm"] p,
-    section[data-testid="stMain"] [data-testid="stForm"] div {{
-        color: #ffffff !important;
-    }}
-
-    /* ══ LABELS ══ */
-    section[data-testid="stMain"] label {{
-        color: #ffffff !important;
-        font-weight: 700 !important;
-        font-size: 0.92rem !important;
-    }}
-
-    /* ══ INPUTS — texte saisi en foncé ══ */
-    section[data-testid="stMain"] input[type="text"],
-    section[data-testid="stMain"] input[type="password"] {{
-        background: rgba(255,255,255,0.98) !important;
-        border: 1.5px solid rgba(180,200,230,0.8) !important;
-        color: #1a2f50 !important;
-        border-radius: 10px !important;
-        padding: 14px 16px !important;
-        font-size: 1rem !important;
-        box-shadow: 0 1px 4px rgba(0,0,0,0.06) !important;
-    }}
-    section[data-testid="stMain"] input::placeholder {{
-        color: #a0aec0 !important;
-    }}
-    section[data-testid="stMain"] input:focus {{
-        border-color: #2563eb !important;
-        box-shadow: 0 0 0 3px rgba(37,99,235,0.15) !important;
-    }}
-
-    /* ══ BOUTON SE CONNECTER ══ */
-    section[data-testid="stMain"] .stFormSubmitButton button {{
-        background: linear-gradient(180deg,#3b7dd8 0%,#1d4ed8 100%) !important;
-        color: white !important;
-        border: none !important;
-        border-radius: 10px !important;
-        font-weight: 700 !important;
-        font-size: 1.05rem !important;
-        padding: 13px !important;
-        letter-spacing: 0.5px !important;
-        box-shadow: 0 4px 16px rgba(29,78,216,0.45) !important;
-    }}
-    section[data-testid="stMain"] .stFormSubmitButton button:hover {{
-        background: linear-gradient(180deg,#4a8fe8 0%,#2563eb 100%) !important;
-    }}
-
-    /* ══ ALERTES ══ */
-    section[data-testid="stMain"] .stError {{
-        background: rgba(254,242,242,0.95) !important;
-        border-radius: 8px !important;
-    }}
     </style>
     """, unsafe_allow_html=True)
 
-    # ── Espacement haut ──────────────────────────────────────────────────────
+    # Espacement haut
     st.markdown("<div style='height:80px'></div>", unsafe_allow_html=True)
 
-    # ── Colonne centrale ─────────────────────────────────────────────────────
+    # Colonne centrale
     _, _col, _ = st.columns([1, 1.3, 1])
 
     with _col:
         with st.form("login_form"):
-            # Titre dans la carte
             st.markdown(
                 '<div style="padding:8px 0 18px;text-align:center;">'
-                '<div style="font-size:3rem;font-weight:900;margin-bottom:4px;letter-spacing:1px;text-shadow:0 2px 12px rgba(0,0,0,0.3);">'
-                '<span style="color:#ffffff;">Douane</span>'
-                '<span style="color:#ffffff;">Xtract</span>'
+                '<div style="font-size:3rem;font-weight:900;margin-bottom:4px;'
+                'letter-spacing:1px;text-shadow:0 2px 12px rgba(0,0,0,0.3);">'
+                '<span style="color:#ffffff !important;">Douane</span>'
+                '<span style="color:#ffffff !important;">Xtract</span>'
                 '</div>'
-                '<div style="font-size:0.85rem;color:rgba(255,255,255,0.85);margin-bottom:4px;">'
+                '<div style="font-size:0.85rem;color:rgba(255,255,255,0.85) !important;margin-bottom:4px;">'
                 'Base de données Douanes Tunisiennes'
                 '</div>'
                 '<hr style="border:none;border-top:1px solid rgba(255,255,255,0.3);margin:12px 0 4px;">'
@@ -238,13 +99,13 @@ def show_login():
 
             st.markdown(
                 '<div style="text-align:right;margin:-4px 0 16px;">'
-                '<span style="color:rgba(255,255,255,0.9);font-size:0.82rem;cursor:pointer;">'
+                '<span style="color:rgba(255,255,255,0.9) !important;font-size:0.82rem;cursor:pointer;">'
                 'Mot de passe oublié ?</span></div>',
                 unsafe_allow_html=True)
 
             _submit = st.form_submit_button("Se connecter", use_container_width=True)
 
-        # Footer sous la carte
+        # Footer
         st.markdown(
             '<div style="text-align:center;margin-top:20px;">'
             '<span style="color:rgba(255,255,255,0.85);font-size:0.72rem;'
@@ -294,7 +155,6 @@ with st.sidebar:
 
     st.markdown("<hr style='border-color:rgba(255,255,255,0.08);margin:12px 0;'>", unsafe_allow_html=True)
 
-    mod = st.session_state.get("module", "dashboard")
     def nav_btn(label, key):
         if st.button(label, use_container_width=True, key="nav_"+key):
             st.session_state["module"] = key; st.rerun()
@@ -810,7 +670,6 @@ elif module == "omd":
         with tab_fix:
             st.markdown("**Corriger la session des décisions déjà importées**")
             st.caption("Utilisez cet outil si des décisions ont été importées avant la correction du parser.")
-
             filenames = db.get_omd_filenames()
             if not filenames:
                 st.info("Aucune décision en base.")
@@ -835,8 +694,7 @@ elif module == "omd":
                         '<span style="color:#374151;font-size:0.85rem;">📄 ' + fn + '</span>'
                         '<span style="color:' + ('#15803d' if icon=='✅' else '#dc2626') + ';font-size:0.82rem;">'
                         + icon + ' ' + label + '</span>'
-                        '</div>',
-                        unsafe_allow_html=True)
+                        '</div>', unsafe_allow_html=True)
 
                 st.markdown("---")
                 st.markdown("**Réimporter un fichier pour corriger sa session :**")
@@ -966,8 +824,7 @@ elif module == "users" and is_admin:
                     '<div style="color:#9ca3af;font-size:0.75rem;">'
                     + ('(vous)' if is_self else (u.get("created_at") or "")) +
                     '</div>'
-                    '</div>',
-                    unsafe_allow_html=True)
+                    '</div>', unsafe_allow_html=True)
 
                 if not is_admin_u and not is_self:
                     ca, cb, _ = st.columns([1, 1, 4])
@@ -1011,7 +868,6 @@ elif module == "users" and is_admin:
 
     with tab_pwd:
         st.markdown("**Modifier le mot de passe d'un utilisateur**")
-
         users_list2 = auth.get_all_users()
         opts_pwd = {f"{u['nom']} ({u['email']})": u['id'] for u in users_list2}
 

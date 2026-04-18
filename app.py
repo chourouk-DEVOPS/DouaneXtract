@@ -145,7 +145,7 @@ def show_login():
 
     /* ══ CARTE BLANCHE — cible le conteneur natif du formulaire ══ */
     section[data-testid="stMain"] [data-testid="stForm"] {{
-        background: rgba(255, 255, 255, 0.25) !important;
+        background: rgba(255, 255, 255, 0.15) !important;
         border-radius: 20px !important;
         padding: 28px 28px 20px 28px !important;
         border: 1px solid rgba(255,255,255,0.7) !important;
